@@ -4,7 +4,7 @@ async function updateBadge() {
   chrome.action.setBadgeBackgroundColor({ color: enabled ? "#15803d" : "#6b7280" });
 }
 
-// الضغط على أيقونة الأداة يشغلها أو يوقفها
+// Clicking on the tool's icon activates or deactivates it.
 chrome.action.onClicked.addListener(async () => {
   const { enabled = true } = await chrome.storage.local.get("enabled");
   await chrome.storage.local.set({ enabled: !enabled });

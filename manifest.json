@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Reload (Dev)",
+  "version": "1.0",
+  "description": "يعمل ريلود للصفحة تلقائياً لما يتغير الكود",
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*", "file:///*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "تشغيل / إيقاف الريلود التلقائي" },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*", "file:///*"],
+      "js": ["content.js"]
+    }
+  ]
+}
